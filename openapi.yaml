@@ -8,8 +8,8 @@ info:
     email: bruno@example.com
 
 servers:
-  - url: https://your-heroku-app.herokuapp.com
-    description: Production server
+  - url: https://your-app-name.onrender.com
+    description: Production server on Render
   - url: http://localhost:3000
     description: Development server
 

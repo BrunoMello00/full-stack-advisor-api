@@ -23,7 +23,7 @@
     "nodemon": "^3.0.2",
     "jest": "^29.7.0"
   },
-  "keywords": ["api", "watson", "orchestrate", "code", "advisor", "heroku"],
+  "keywords": ["api", "watson", "orchestrate", "code", "advisor", "render"],
   "author": "Bruno Mello",
   "license": "MIT"
 }

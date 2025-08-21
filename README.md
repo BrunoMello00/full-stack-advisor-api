@@ -44,47 +44,44 @@ Busca repositórios no GitHub
 ### GET /browser-compatibility/:feature
 Verifica compatibilidade de features web
 
-## 🚀 Deploy no Heroku
+## 🚀 Deploy no Render
 
 ### Pré-requisitos
-- Conta no Heroku
-- Heroku CLI instalado
-- Git configurado
+- Conta no Render (gratuita)
+- Repositório Git (GitHub/GitLab)
 
 ### Passos para Deploy
 
-1. **Login no Heroku CLI**:
+1. **Conecte seu repositório ao GitHub**:
 ```bash
-heroku login
+git remote add origin https://github.com/seu-usuario/full-stack-advisor-api.git
+git branch -M main
+git push -u origin main
 ```
 
-2. **Inicializar Git** (se necessário):
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-```
+2. **Acesse o Render Dashboard**:
+   - Vá para https://render.com
+   - Faça login com GitHub
 
-3. **Criar app no Heroku**:
-```bash
-heroku create your-app-name
-```
+3. **Criar Web Service**:
+   - Clique em "New +"
+   - Selecione "Web Service"
+   - Conecte seu repositório
+   - Configure:
+     - **Name**: full-stack-advisor-api
+     - **Environment**: Node
+     - **Build Command**: `npm install`
+     - **Start Command**: `npm start`
+     - **Plan**: Free
 
-4. **Deploy**:
-```bash
-git push heroku main
-```
-
-5. **Verificar logs**:
-```bash
-heroku logs --tail
-```
+4. **Deploy automático**:
+   O Render fará deploy automaticamente a cada push!
 
 ### Variáveis de Ambiente
 
-Configure se necessário:
-```bash
-heroku config:set NODE_ENV=production
+Configure se necessário no painel do Render:
+```
+NODE_ENV=production
 ```
 
 ## 🧪 Testando Localmente
@@ -106,9 +103,9 @@ curl http://localhost:3000/
 
 ## 📝 Configuração Watson Orchestrate
 
-Use a URL do Heroku como servidor no Watson Orchestrate:
+Use a URL do Render como servidor no Watson Orchestrate:
 ```
-https://your-app-name.herokuapp.com
+https://your-app-name.onrender.com
 ```
 
 ## 🔧 Desenvolvimento
