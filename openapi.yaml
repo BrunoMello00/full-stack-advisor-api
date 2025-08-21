@@ -1,0 +1,220 @@
+openapi: 3.0.0
+info:
+  title: Full-Stack Code Advisor API
+  version: 1.0.0
+  description: API para integração do Full-Stack Code Advisor com Watson Orchestrate
+  contact:
+    name: Bruno Mello
+    email: bruno@example.com
+
+servers:
+  - url: https://your-heroku-app.herokuapp.com
+    description: Production server
+  - url: http://localhost:3000
+    description: Development server
+
+paths:
+  /:
+    get:
+      summary: Health check e informações da API
+      operationId: healthCheck
+      responses:
+        '200':
+          description: API status e endpoints disponíveis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /refactor:
+    post:
+      summary: Refatora um trecho de código aplicando clean code e segurança
+      operationId: refactorCode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefactorRequest'
+      responses:
+        '200':
+          description: Código refatorado e explicações
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefactorResponse'
+        '400':
+          description: Parâmetros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /stackoverflow-search:
+    get:
+      summary: Busca soluções no Stack Overflow
+      operationId: searchStackOverflow
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Query de busca
+        - name: tagged
+          in: query
+          schema:
+            type: string
+          description: Tags para filtrar
+      responses:
+        '200':
+          description: Resultados da busca
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StackOverflowResponse'
+
+  /npm-package/{packageName}:
+    get:
+      summary: Informações de pacote NPM
+      operationId: getNpmPackage
+      parameters:
+        - name: packageName
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Informações do pacote
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NpmPackageResponse'
+
+  /github-search:
+    get:
+      summary: Busca repositórios no GitHub
+      operationId: searchGitHub
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: language
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Resultados da busca
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GitHubResponse'
+
+  /browser-compatibility/{feature}:
+    get:
+      summary: Verifica compatibilidade de feature web
+      operationId: checkCompatibility
+      parameters:
+        - name: feature
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Dados de compatibilidade
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompatibilityResponse'
+
+components:
+  schemas:
+    RefactorRequest:
+      type: object
+      required:
+        - language
+        - code
+      properties:
+        language:
+          type: string
+          example: "javascript"
+        code:
+          type: string
+          example: "var x = 1; if (x == 1) console.log('hello');"
+
+    RefactorResponse:
+      type: object
+      properties:
+        refactored_code:
+          type: string
+        explanations:
+          type: array
+          items:
+            type: string
+        security_improvements:
+          type: array
+          items:
+            type: string
+        metrics:
+          type: object
+
+    HealthResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        version:
+          type: string
+        status:
+          type: string
+        endpoints:
+          type: object
+
+    StackOverflowResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        questions:
+          type: array
+          items:
+            type: object
+
+    NpmPackageResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        package:
+          type: object
+
+    GitHubResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        results:
+          type: array
+          items:
+            type: object
+
+    CompatibilityResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        compatibility:
+          type: object
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
